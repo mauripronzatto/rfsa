@@ -1,0 +1,62 @@
+
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Ejercicio 04 - Arrays</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="card">
+    <h2>Ejercicio 04: Valores impares y su suma</h2>
+
+
+    <div id="array" class="resultado"></div>
+
+
+    <div id="resultado" class="resultado">Haz clic en "¡Filtrar impares!" para mostrar los impares y su suma.</div>
+
+    <button class="btn" id="btnEjecutar">¡Filtrar impares!</button>
+
+    <footer>Ejercicio 04 · Arrays en JavaScript</footer>
+
+    <script>
+      
+      const numeros = [15, 8, 23, 42, 7, 99, 14, 33, 50, 61];
+
+
+      (function mostrarArrayCompleto() {
+        let texto = "Elementos del array:\n";
+        for (let i = 0; i < numeros.length; i++) {
+          texto += `Índice ${i}: ${numeros[i]}\n`;
+        }
+        document.getElementById("array").innerText = texto;
+      })();
+
+
+      function ejecutar() {
+        let salida = "Números impares encontrados:\n";
+        let sumaImpares = 0;
+        let cantidad = 0;
+
+        for (let i = 0; i < numeros.length; i++) {
+          if (numeros[i] % 2 !== 0) {
+            salida += `Índice ${i}: ${numeros[i]}\n`;
+            sumaImpares += numeros[i];
+            cantidad++;
+          }
+        }
+
+        if (cantidad === 0) {
+          salida += "(No se encontraron números impares)";
+        }
+
+        salida += `\nSuma total de impares: ${sumaImpares}`;
+        document.getElementById("resultado").innerText = salida;
+      }
+
+
+      document.getElementById("btnEjecutar").onclick = ejecutar;
+    </script>
+  </div>
+</body>
+</html>
